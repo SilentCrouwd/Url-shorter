@@ -1,11 +1,12 @@
 import { Router, type Request, type Response } from "express";
-import { generateRndSting } from "./url.service.js";
 import {
   createDB_Item,
   deleteUrl,
+  generateRndSting,
   getLongUrl,
-  updateUrl,
-} from "./url_db/url.db.js";
+  putUrl,
+} from "./url.service.js";
+
 import type {
   createUrlDto,
   postReqDto,
@@ -62,7 +63,7 @@ urlRouter.put(
     const id = req.params.id;
     const longUrl = req.body.long_Url;
     try {
-      updateUrl(String(id), longUrl);
+      putUrl(String(id), longUrl);
       res.status(201).json("Erfolgreich geändert");
     } catch (error: unknown) {
       if (error instanceof HtttpException)

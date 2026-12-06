@@ -3,7 +3,7 @@ import urlRouter from "./url/url.controller.js";
 
 const router = Router();
 router.use("/url", urlRouter);
-router.get("/", (req, res) => {
+router.get("/heath", (req, res) => {
   res.status(200).json({ Working: "Working well" });
 });
 export default router;
